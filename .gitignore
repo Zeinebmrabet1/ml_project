@@ -1,3 +1,19 @@
+# environnement virtuel
 venv/
+.venv/
+# données volumineuses
+*.csv
+data/
+# modèles générés
+*.joblib
+*.pkl
+# caches
 __pycache__/
 *.pyc
+.pytest_cache/
+# configuration sensible
+.env
+*.pem
+*.key
+.prefect/
+nohup.out
