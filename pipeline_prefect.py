@@ -100,7 +100,23 @@ def clean_task():
     run_cmd(
         ["rm", "-rf", "model.joblib", "scaler.joblib", "_pycache_", ".pytest_cache"]
     )
-
+@task(name="Lancer l'API (uvicorn)")
+def api_task():
+    """Lance le serveur FastAPI (reste actif jusqu'à Ctrl+C)."""
+    logger = get_run_logger()
+    cmd = [
+        PYTHON,
+        "-m",
+        "uvicorn",
+        "app:app",
+        "--reload",
+        "--host",
+        "0.0.0.0",  # nosec B104 : accès depuis Windows quand le serveur tourne dans WSL
+        "--port",
+        "8000",
+    ]
+    logger.info("Commande : %s", " ".join(cmd))
+    subprocess.run(cmd, cwd=PROJECT_DIR, check=False)
 
 # ---------------------------------------------------------------- FLOWS
 @flow(name="install")

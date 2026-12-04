@@ -91,3 +91,28 @@ def load_model(model_path="model.joblib"):
     model = joblib.load(model_path)
     print(f"Model loaded from {model_path}")
     return model
+FEATURE_COLUMNS = [
+    "CreditScore",
+    "Gender",
+    "Age",
+    "Tenure",
+    "Balance",
+    "NumOfProducts",
+    "HasCrCard",
+    "IsActiveMember",
+    "EstimatedSalary",
+]
+
+
+def load_scaler(scaler_path="scaler.joblib"):
+    """Charge le scaler sauvegardé à l'entraînement."""
+    scaler = joblib.load(scaler_path)
+    print(f"Scaler loaded from {scaler_path}")
+    return scaler
+
+
+def predict_one(model, scaler, features):
+    """Prédit pour une observation (dict) : ordre des colonnes + scaler."""
+    df = pd.DataFrame([features], columns=FEATURE_COLUMNS)
+    scaled = scaler.transform(df)
+    return int(model.predict(scaled)[0])
